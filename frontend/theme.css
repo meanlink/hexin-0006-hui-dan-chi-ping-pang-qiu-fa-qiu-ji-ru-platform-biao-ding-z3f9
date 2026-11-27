@@ -1,0 +1,87 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Chivo:wght@400;600;700&display=swap");
+:root {
+  --paper: oklch(93% .042 81);
+  --surface: oklch(97% .023 84);
+  --ink: oklch(25% .049 254);
+  --muted: oklch(43% .047 247);
+  --line: oklch(76% .044 74);
+  --accent: oklch(40% .113 250);
+  --error: oklch(43% .156 34);
+  --button-text: oklch(98% .015 81);
+  --body-font: Chivo, "PingFang SC", sans-serif;
+  --heading-font: "Barlow Condensed", "Songti SC", serif;
+  --track: oklch(33% .075 247);
+  --point: oklch(87% .172 101);
+}
+.masthead { background: var(--track); color: var(--surface); border-bottom: 0; }
+.brand span { color: oklch(85% .04 241); }
+.identity button { color: var(--surface); border-color: var(--line); }
+.main-nav { background: var(--surface); }
+.page { width: min(100% - 3rem, 1200px); }
+.bounce { min-width: 0; }
+.bounce-heading { display: flex; justify-content: space-between; align-items: end; gap: .65rem; border-bottom: 1px solid var(--line); margin-bottom: 1.05rem; padding-bottom: .8rem; }
+.bounce-heading h1 { margin: 0; color: var(--track); letter-spacing: .055em; }
+.bounce-heading p { margin: 0 0 .4rem; color: var(--accent); font-weight: 700; letter-spacing: .13em; }
+.bounce-heading > span { color: var(--muted); font-size: .9rem; text-align: right; }
+.court-layout, .dial-layout, .coach-layout { display: grid; gap: 1rem; align-items: start; }
+.court-layout { grid-template-columns: minmax(0,2fr) minmax(0,1fr); }
+.dial-layout { grid-template-columns: minmax(0,.85fr) minmax(0,2fr); }
+.coach-layout { grid-template-columns: minmax(0,.8fr) minmax(0,1.28fr); }
+.court-focus, .court-side, .log-panel { background: var(--surface); border: 1px solid var(--line); min-width: 0; padding: clamp(.8rem,1.4vw,1.4rem); }
+.bounce h2 { font-size: clamp(1.1rem,1rem + .7vw,1.65rem); margin-bottom: .6rem; }
+.court-board { background: var(--track); color: var(--surface); border: 1px solid var(--ink); min-width: 0; }
+.court-board svg { width: 100%; display: block; }
+.court-bed { fill: oklch(49% .105 241); }
+.court-line { stroke: oklch(87% .026 239); fill: none; stroke-width: 2; }
+.court-net { stroke: var(--surface); stroke-width: 4; stroke-dasharray: 3 3; }
+.court-note { fill: var(--surface); font-size: 13px; }
+.target-box rect { fill: oklch(70% .080 229 / .30); stroke: oklch(81% .041 238); stroke-dasharray: 5 4; stroke-width: 1.4; }
+.target-box text { fill: var(--surface); font-size: 12px; font-weight: 600; }
+.target-focus rect { fill: oklch(75% .129 105 / .25); stroke: var(--point); stroke-width: 2.5; }
+.forecast-path { fill: none; stroke: var(--point); stroke-width: 3; stroke-dasharray: 5 4; }
+.forecast-dot { fill: var(--point); stroke: var(--ink); stroke-width: 1.5; }
+.measured-dot { fill: oklch(83% .155 43); stroke: var(--ink); stroke-width: 1.3; }
+.board-legend { border-top: 1px solid oklch(65% .050 231); padding: .4rem .7rem; display: flex; flex-wrap: wrap; gap: .25rem .85rem; font-size: .72rem; }
+.board-legend i { display: inline-block; margin-right: .1rem; width: .55rem; height: .55rem; border-radius: 50%; background: var(--point); }
+.board-legend span:nth-child(4) i { background: oklch(83% .155 43); }
+.zone-control { background: var(--surface); color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .15rem .65rem; width: 100%; text-align: left; margin-bottom: .45rem; border-color: var(--line); }
+.zone-control[aria-pressed=true] { background: oklch(90% .047 235); border-color: var(--accent); }
+.zone-control span { font-size: .77rem; color: var(--muted); }
+.court-link { display: inline-block; margin-block: .6rem .2rem; text-underline-offset: .2em; }
+.log-strip { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 1px solid var(--line); background: var(--track); color: var(--surface); margin-bottom: 1rem; }
+.log-strip div { display: grid; justify-items: center; padding: .6rem .25rem; border-right: 1px solid oklch(62% .05 246); }
+.log-strip strong { font-family: var(--heading-font); font-size: clamp(1.6rem, 2.5vw, 3.2rem); line-height: 1; color: var(--point); }
+.log-strip span { margin-top: .25rem; font-size: .85rem; }
+.log-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; margin-bottom: .8rem; }
+.log-toolbar label { display: flex; align-items: center; gap: .5rem; min-width: 10rem; }
+.log-panel table { min-width: 40rem; }
+.log-panel tbody td:first-child { font-variant-numeric: tabular-nums; }
+#dial-form, #repeat-form { display: grid; gap: .65rem; }
+#dial-form button, #repeat-form button { justify-self: start; }
+.compact-controls { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .55rem; }
+.profile-picker { border-top: 1px dashed var(--line); padding-top: .6rem; margin-top: .75rem; }
+.repeat-panel { margin-top: 1rem; }
+#repeat-form { max-width: 32rem; }
+.dial-readout { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .35rem; padding-block: .65rem; border-block: 1px solid var(--line); margin: .55rem 0; }
+.dial-readout dt { color: var(--muted); font-size: .75rem; }
+.dial-readout dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.recipe-name { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.validation-note { color: var(--muted); font-size: .85rem; }
+.profile-state { display: inline-block; color: var(--accent); font-size: .73rem; border: 1px solid currentColor; padding: .15rem .35rem; white-space: nowrap; }
+.s-locked, .s-handed { color: oklch(37% .095 139); }
+.s-retired { color: var(--muted); }
+.quiet { background: transparent; color: var(--accent); margin-top: .6rem; }
+.coach-ticket { padding-top: .75rem; border-top: 1px dashed var(--line); margin-bottom: .6rem; }
+.coach-ticket header { display: flex; align-items: start; justify-content: space-between; gap: .6rem; }
+.coach-ticket header div { min-width: 0; overflow-wrap: anywhere; }
+.coach-ticket h3 { margin-bottom: .25rem; }
+.coach-ticket header span:not(.profile-state), .coach-ticket p { font-size: .86rem; color: var(--muted); overflow-wrap: anywhere; }
+.coach-ticket form { display: grid; align-items: end; grid-template-columns: minmax(0,1fr) auto; gap: .65rem; }
+.repeats { display: flex; flex-wrap: wrap; gap: .45rem .85rem; padding-left: 1.2rem; list-style: decimal; }
+.repeats li { margin-right: .75rem; }
+@media(max-width: 767px) {
+  .page { width: calc(100% - 1.5rem); }
+  .court-layout, .dial-layout, .coach-layout { grid-template-columns: minmax(0,1fr); }
+  .bounce-heading { align-items: start; }
+  .bounce-heading > span { max-width: 7rem; }
+}
