@@ -4,7 +4,7 @@ import psycopg
 from psycopg.rows import dict_row
 import pymysql
 
-from infra.config import DB_ENGINE, DB_HOST, DB_NAME, DB_PASSWORD, DB_USER
+from infra.config import DB_ENGINE, DB_HOST, DB_NAME, DB_PASSWORD, DB_PORT, DB_USER
 
 
 class Session:
@@ -29,10 +29,10 @@ class Session:
 
 def connect():
     if DB_ENGINE == "mysql":
-        return pymysql.connect(host=DB_HOST, user=DB_USER, password=DB_PASSWORD,
+        return pymysql.connect(host=DB_HOST, port=DB_PORT, user=DB_USER, password=DB_PASSWORD,
                                database=DB_NAME, charset="utf8mb4",
                                cursorclass=pymysql.cursors.DictCursor, connect_timeout=5)
-    return psycopg.connect(host=DB_HOST, user=DB_USER, password=DB_PASSWORD,
+    return psycopg.connect(host=DB_HOST, port=DB_PORT, user=DB_USER, password=DB_PASSWORD,
                            dbname=DB_NAME, row_factory=dict_row, connect_timeout=5)
 
 

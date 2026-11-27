@@ -29,7 +29,8 @@ def run():
             result = handlers[job["kind"]](job["payload"])
             state(job["id"], JobState.DONE, result=jsonable_encoder(result))
         except HTTPException as error:
-            state(job["id"], JobState.FAILED, error=str(error.detail))
+            state(job["id"], JobState.FAILED, error=str(error.detail),
+                  code=getattr(error, "error_code", "rejected"))
         except Exception:
             logger.exception("Calculation failed for %s", job["id"])
             state(job["id"], JobState.FAILED, error="模型计算失败，请核对输入后重试")

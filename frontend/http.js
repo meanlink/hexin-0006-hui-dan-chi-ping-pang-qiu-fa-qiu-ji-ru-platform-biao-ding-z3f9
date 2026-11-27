@@ -24,8 +24,15 @@ export async function pollJob(id) {
   for (let attempt = 0; attempt < 80; attempt += 1) {
     const job = await api('/jobs/' + encodeURIComponent(id));
     if (job.status === 'done') return job.result;
-    if (job.status === 'failed') throw new Error(job.error || '模型计算失败');
+    if (job.status === 'failed') {
+      const error = new Error(job.error || '模型计算失败');
+      error.code = job.code;
+      error.job = job;
+      throw error;
+    }
     await new Promise(resolve => setTimeout(resolve, 250));
   }
-  throw new Error('计算仍在运行，请稍后查看');
+  const error = new Error('计算仍在运行，请稍后查看');
+  error.code = 'still_running';
+  throw error;
 }

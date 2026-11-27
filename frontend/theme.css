@@ -85,3 +85,35 @@
   .bounce-heading { align-items: start; }
   .bounce-heading > span { max-width: 7rem; }
 }
+
+/* 参考扫档撤出训练 */
+.log-strip-wide { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+.sample-warning { border: 2px solid var(--error); background: oklch(94% .03 40); color: var(--error);
+  padding: .7rem .9rem; font-weight: 600; margin: 0 0 1rem; }
+.coverage-note { border: 1px solid var(--line); background: var(--surface); padding: .55rem .85rem;
+  margin: 0 0 1rem; font-size: .92rem; }
+.sweep-panel { margin-bottom: 1.1rem; }
+.sweep-table-frame { max-height: 34rem; overflow: auto; }
+.sweep-table { min-width: 46rem; }
+.sweep-points { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; font-variant-numeric: tabular-nums; }
+.sweep-points .ball-index { color: var(--muted); font-size: .78em; margin-right: .35rem; }
+.small { font-size: .78rem; }
+.hint { color: var(--muted); font-size: .85rem; margin-top: 0; }
+.row-withdrawn { opacity: .72; background: oklch(94% .015 80 / .6); }
+.row-withdrawn td:first-child strong { text-decoration: line-through; text-decoration-thickness: 1px; }
+.tag-on { color: oklch(37% .095 139); border-color: currentColor; }
+.tag-off { color: var(--error); border-color: currentColor; }
+.warn-quiet { background: transparent; color: var(--error); border-color: var(--error); padding: .32em .7em; }
+.warn-quiet:hover { background: oklch(94% .03 40); }
+.s-stale, .s-invalid, .s-invalidated { color: var(--error); border-color: var(--error); }
+.stale-banner { border-left: 4px solid var(--error); background: oklch(95% .025 40);
+  color: var(--error); padding: .6rem .8rem; margin: .6rem 0; font-size: .92rem; }
+.ticket-stale { opacity: .92; }
+.used-sweeps { border: 1px dashed var(--line); padding: .5rem .7rem; margin: .55rem 0; }
+.used-sweeps-head { margin: .1rem 0 .4rem; font-size: .85rem; color: var(--muted); }
+.sweep-chips { display: flex; flex-wrap: wrap; gap: .25rem .4rem; max-height: 8.5rem; overflow: auto;
+  margin: 0; padding: .1rem; }
+.sweep-chips code { font-size: .74rem; background: oklch(92% .03 240); border: 1px solid var(--line);
+  padding: .05rem .35rem; border-radius: 2px; }
+.used-sweeps-details summary { cursor: pointer; color: var(--accent); font-size: .86rem; }
+.used-sweeps-details[open] .sweep-chips { margin-top: .5rem; max-height: 12rem; }

@@ -38,6 +38,17 @@ docker compose exec -T backend python -m scripts.seed_demo
 
 随机森林用轮速、俯仰角、机位独热编码和旋转标记预测二维落点。校准组按扫档编号整体拆分，留出 25% 单独计算两个轴的绝对误差。固定训练种子与输入记录后结果可复现。少于 20 组校准档位会阻止拟合。预测时枚举整数控制组合，剔除机位限位、超速和无法到达目标的参数，选择预测落点距离目标中心最近的档位。负责人锁定仍需检查近 30 分钟至少三球、全部在区内且间距不超 14 cm。同组同区只有一个生效预设。
 
+## 录错扫档：整组撤出、失效重算与用档追溯
+
+- 负责人在「发球落点簿」的“参考扫档组”表格里按组号搜索，点「撤出训练」即可把整组（每组两颗球）移出训练集；这是软标记（`sweep_withdrawals`），`feed_observations` 的原始落点保留，表格与 `GET /sweeps/{code}`、`GET /observations` 仍可查到，误撤可用「恢复入训」还原。
+- 撤出后新的荐档只拟合未撤出的扫档，并把该档实际入模的组号写入 `profile_sweeps`；`GET /profiles/{code}`（`sweeps`/`used_sweeps` 字段）与 `GET /profiles/{code}/sweeps` 可查“实际用过的扫档”，档位配球单和教练交接单也会列出。
+- 撤出会把所有尚未交接交付的 `draft`/`locked` 荐档置为失效（`state='stale'`、`stale=1`、`invalidated_at`、`stale_reason`），失效档不能再登记重复球、锁定或交接，页面提示重新搜索；已交接（`handed`）与已退役档保留。
+- 在训扫档不足 20 组时，落点簿显示“缺样”告警，荐档任务以 `code='insufficient_samples'` 失败并返回含“缺样”的中文错误。
+- 搜索接口 `POST /zones/{code}/suggest` 支持请求体字段 `request_key`/`idempotency_key`/`client_request_id`、请求头 `Idempotency-Key`，或请求体 `code`/`profile_code` 自带草稿码；同一请求键/草稿码的重试与 Worker 中断恢复（启动时把 `processing` 任务放回 `pending`）都会接回原任务与原草稿，绝不重复生成草稿。`POST /jobs/{id}/retry` 可用原消息重投同一任务。
+
+主要兼容入口：`GET /sweeps`、`GET /observations/sweeps`、`POST /sweeps/{code}/withdraw`（另有 `/observations/...`、`/reference/...`、`DELETE /sweeps/{code}`、`PATCH /sweeps/{code}` 等等价别名）。
+
+
 | 内容 | 位置 |
 |---|---|
 | FastAPI、会话与角色鉴权、请求审计 | `backend/domain.py`、`backend/infra/` |

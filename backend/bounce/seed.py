@@ -29,5 +29,13 @@ def seed(db):
                VALUES (%s,'DP-CLUB-WED','DP-CLUB-WED',1450,20,'center','flat',%s,%s,'2026-11-24 06:18:00')''',
             (f'FT-CLUB-{index}', x, y),
         )
+    # 已交付的种子档保留其“实际用过全部 150 组扫档”的追溯快照。
+    for row in db.all(
+        'SELECT DISTINCT sweep_code FROM feed_observations WHERE profile_code IS NULL ORDER BY sweep_code',
+    ):
+        db.execute(
+            'INSERT IGNORE INTO profile_sweeps (profile_code, sweep_code) VALUES (%s, %s)',
+            ('DP-CLUB-WED', row['sweep_code']),
+        )
     return {table: db.one(f'SELECT COUNT(*) AS n FROM {table}')['n']
             for table in ('court_zones','dial_profiles','feed_observations')}

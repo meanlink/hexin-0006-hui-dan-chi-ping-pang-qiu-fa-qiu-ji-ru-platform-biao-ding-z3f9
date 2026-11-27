@@ -7,10 +7,23 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import GroupShuffleSplit
 
-from .constants import Feed, Mount
+from .constants import MIN_SWEEP_GROUPS, Feed, Mount
 from .court import clear_for_machine, in_zone
 
 FIT_SEED = 25
+
+
+class InsufficientSamples(ValueError):
+    """有效校准扫档组不足 MIN_SWEEP_GROUPS（业务语义：缺样）。"""
+
+    code = 'insufficient_samples'
+
+    def __init__(self, count, minimum=MIN_SWEEP_GROUPS):
+        self.count = count
+        self.minimum = minimum
+        super().__init__(
+            f'缺样：至少需要 {minimum} 组校准档位，撤出后当前仅剩 {count} 组可用扫档。'
+        )
 
 
 def features(rpm, tilt, mount, feed):
@@ -20,8 +33,8 @@ def features(rpm, tilt, mount, feed):
 def fit(rows):
     groups = [row['sweep_code'] for row in rows]
     count = len(set(groups))
-    if count < 20:
-        raise ValueError('至少需要 20 组校准档位。')
+    if count < MIN_SWEEP_GROUPS:
+        raise InsufficientSamples(count)
     x = [features(row['rpm'], row['tilt'], row['mount_point'], row['feed']) for row in rows]
     y = [[row['observed_x'], row['observed_y']] for row in rows]
     split = GroupShuffleSplit(n_splits=1, test_size=.25, random_state=FIT_SEED)
